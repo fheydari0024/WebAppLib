@@ -1,0 +1,296 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="LibraryModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tb_Member">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="varchar" MaxLength="13" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="50" />
+          <Property Name="NationalCode" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="BirthDate" Type="varchar" MaxLength="50" />
+          <Property Name="MembershipDate" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tbBook">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="BookName" Type="nvarchar" MaxLength="250" />
+          <Property Name="BookGroupCode" Type="varchar" MaxLength="50" />
+          <Property Name="Writer" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="tbBookGroup">
+          <Key>
+            <PropertyRef Name="BookGroupID" />
+          </Key>
+          <Property Name="BookGroupID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="BookGroupTitle" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'Library .dbo.tbdataa' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="tbdataa">
+          <Property Name="09190954467" Type="nchar" MaxLength="10" />
+        </EntityType>-->
+        <EntityType Name="tbLoan">
+          <Key>
+            <PropertyRef Name="LoanID" />
+          </Key>
+          <Property Name="LoanID" Type="int" Nullable="false" />
+          <Property Name="DeliDate" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="RecevDate" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MemberCode" Type="varchar" MaxLength="13" Nullable="false" />
+          <Property Name="BookID" Type="varchar" MaxLength="8" Nullable="false" />
+        </EntityType>
+        <EntityType Name="tbLogin">
+          <Key>
+            <PropertyRef Name="User" />
+          </Key>
+          <Property Name="User" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="passwords" Type="nvarchar" MaxLength="14" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_tbBook_tbBookGroup">
+          <End Role="tbBookGroup" Type="Self.tbBookGroup" Multiplicity="0..1" />
+          <End Role="tbBook" Type="Self.tbBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbBookGroup">
+              <PropertyRef Name="BookGroupID" />
+            </Principal>
+            <Dependent Role="tbBook">
+              <PropertyRef Name="BookGroupCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbLoan_tb_Member">
+          <End Role="tb_Member" Type="Self.tb_Member" Multiplicity="1" />
+          <End Role="tbLoan" Type="Self.tbLoan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Member">
+              <PropertyRef Name="MemberID" />
+            </Principal>
+            <Dependent Role="tbLoan">
+              <PropertyRef Name="MemberCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbLoan_tbBook">
+          <End Role="tbBook" Type="Self.tbBook" Multiplicity="1" />
+          <End Role="tbLoan" Type="Self.tbLoan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbBook">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="tbLoan">
+              <PropertyRef Name="BookID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="LibraryModelStoreContainer">
+          <EntitySet Name="tb_Member" EntityType="Self.tb_Member" Schema="dbo" Table="tb.Member" store:Type="Tables" />
+          <EntitySet Name="tbBook" EntityType="Self.tbBook" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbBookGroup" EntityType="Self.tbBookGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbLoan" EntityType="Self.tbLoan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tbLogin" EntityType="Self.tbLogin" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_tbBook_tbBookGroup" Association="Self.FK_tbBook_tbBookGroup">
+            <End Role="tbBookGroup" EntitySet="tbBookGroup" />
+            <End Role="tbBook" EntitySet="tbBook" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbLoan_tb_Member" Association="Self.FK_tbLoan_tb_Member">
+            <End Role="tb_Member" EntitySet="tb_Member" />
+            <End Role="tbLoan" EntitySet="tbLoan" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbLoan_tbBook" Association="Self.FK_tbLoan_tbBook">
+            <End Role="tbBook" EntitySet="tbBook" />
+            <End Role="tbLoan" EntitySet="tbLoan" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="LibraryModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="LibraryEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tb_Member" EntityType="LibraryModel.tb_Member" />
+          <EntitySet Name="tbBooks" EntityType="LibraryModel.tbBook" />
+          <EntitySet Name="tbBookGroups" EntityType="LibraryModel.tbBookGroup" />
+          <EntitySet Name="tbLoans" EntityType="LibraryModel.tbLoan" />
+          <EntitySet Name="tbLogins" EntityType="LibraryModel.tbLogin" />
+          <AssociationSet Name="FK_tbLoan_tb_Member" Association="LibraryModel.FK_tbLoan_tb_Member">
+            <End Role="tb_Member" EntitySet="tb_Member" />
+            <End Role="tbLoan" EntitySet="tbLoans" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbBook_tbBookGroup" Association="LibraryModel.FK_tbBook_tbBookGroup">
+            <End Role="tbBookGroup" EntitySet="tbBookGroups" />
+            <End Role="tbBook" EntitySet="tbBooks" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tbLoan_tbBook" Association="LibraryModel.FK_tbLoan_tbBook">
+            <End Role="tbBook" EntitySet="tbBooks" />
+            <End Role="tbLoan" EntitySet="tbLoans" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="tb_Member">
+          <Key>
+            <PropertyRef Name="MemberID" />
+          </Key>
+          <Property Name="MemberID" Type="String" Nullable="false" MaxLength="13" FixedLength="false" Unicode="false" />
+          <Property Name="FullName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationalCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BirthDate" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MembershipDate" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tbLoans" Relationship="LibraryModel.FK_tbLoan_tb_Member" FromRole="tb_Member" ToRole="tbLoan" />
+        </EntityType>
+        <EntityType Name="tbBook">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
+          <Property Name="BookName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="BookGroupCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Writer" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tbBookGroup" Relationship="LibraryModel.FK_tbBook_tbBookGroup" FromRole="tbBook" ToRole="tbBookGroup" />
+          <NavigationProperty Name="tbLoans" Relationship="LibraryModel.FK_tbLoan_tbBook" FromRole="tbBook" ToRole="tbLoan" />
+        </EntityType>
+        <EntityType Name="tbBookGroup">
+          <Key>
+            <PropertyRef Name="BookGroupID" />
+          </Key>
+          <Property Name="BookGroupID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="BookGroupTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="tbBooks" Relationship="LibraryModel.FK_tbBook_tbBookGroup" FromRole="tbBookGroup" ToRole="tbBook" />
+        </EntityType>
+        <EntityType Name="tbLoan">
+          <Key>
+            <PropertyRef Name="LoanID" />
+          </Key>
+          <Property Name="LoanID" Type="Int32" Nullable="false" />
+          <Property Name="DeliDate" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RecevDate" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MemberCode" Type="String" Nullable="false" MaxLength="13" FixedLength="false" Unicode="false" />
+          <Property Name="BookID" Type="String" Nullable="false" MaxLength="8" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="tb_Member" Relationship="LibraryModel.FK_tbLoan_tb_Member" FromRole="tbLoan" ToRole="tb_Member" />
+          <NavigationProperty Name="tbBook" Relationship="LibraryModel.FK_tbLoan_tbBook" FromRole="tbLoan" ToRole="tbBook" />
+        </EntityType>
+        <EntityType Name="tbLogin">
+          <Key>
+            <PropertyRef Name="User" />
+          </Key>
+          <Property Name="User" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="passwords" Type="String" Nullable="false" MaxLength="14" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_tbLoan_tb_Member">
+          <End Type="LibraryModel.tb_Member" Role="tb_Member" Multiplicity="1" />
+          <End Type="LibraryModel.tbLoan" Role="tbLoan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tb_Member">
+              <PropertyRef Name="MemberID" />
+            </Principal>
+            <Dependent Role="tbLoan">
+              <PropertyRef Name="MemberCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbBook_tbBookGroup">
+          <End Type="LibraryModel.tbBookGroup" Role="tbBookGroup" Multiplicity="0..1" />
+          <End Type="LibraryModel.tbBook" Role="tbBook" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbBookGroup">
+              <PropertyRef Name="BookGroupID" />
+            </Principal>
+            <Dependent Role="tbBook">
+              <PropertyRef Name="BookGroupCode" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tbLoan_tbBook">
+          <End Type="LibraryModel.tbBook" Role="tbBook" Multiplicity="1" />
+          <End Type="LibraryModel.tbLoan" Role="tbLoan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tbBook">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="tbLoan">
+              <PropertyRef Name="BookID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="LibraryModelStoreContainer" CdmEntityContainer="LibraryEntities1">
+          <EntitySetMapping Name="tb_Member">
+            <EntityTypeMapping TypeName="LibraryModel.tb_Member">
+              <MappingFragment StoreEntitySet="tb_Member">
+                <ScalarProperty Name="MembershipDate" ColumnName="MembershipDate" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="MemberID" ColumnName="MemberID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbBooks">
+            <EntityTypeMapping TypeName="LibraryModel.tbBook">
+              <MappingFragment StoreEntitySet="tbBook">
+                <ScalarProperty Name="Writer" ColumnName="Writer" />
+                <ScalarProperty Name="BookGroupCode" ColumnName="BookGroupCode" />
+                <ScalarProperty Name="BookName" ColumnName="BookName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbBookGroups">
+            <EntityTypeMapping TypeName="LibraryModel.tbBookGroup">
+              <MappingFragment StoreEntitySet="tbBookGroup">
+                <ScalarProperty Name="BookGroupTitle" ColumnName="BookGroupTitle" />
+                <ScalarProperty Name="BookGroupID" ColumnName="BookGroupID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbLoans">
+            <EntityTypeMapping TypeName="LibraryModel.tbLoan">
+              <MappingFragment StoreEntitySet="tbLoan">
+                <ScalarProperty Name="BookID" ColumnName="BookID" />
+                <ScalarProperty Name="MemberCode" ColumnName="MemberCode" />
+                <ScalarProperty Name="RecevDate" ColumnName="RecevDate" />
+                <ScalarProperty Name="DeliDate" ColumnName="DeliDate" />
+                <ScalarProperty Name="LoanID" ColumnName="LoanID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tbLogins">
+            <EntityTypeMapping TypeName="LibraryModel.tbLogin">
+              <MappingFragment StoreEntitySet="tbLogin">
+                <ScalarProperty Name="passwords" ColumnName="passwords" />
+                <ScalarProperty Name="User" ColumnName="User" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,203 @@
+﻿body {
+   background-color :lightsteelblue;
+
+   
+}
+
+h1 {
+    text-align: center
+}
+
+#Panel1 {
+    padding: 20px;
+    margin: auto;
+    background-color: white;
+    border: 5px groove lightsteelblue;
+    height: 209px;
+    margin-top: 36px;
+    Width: 527px;
+    border-radius: 4px;
+}
+
+.panel {
+    padding : 20px;
+}
+
+
+.dv-user {
+    display :flex;
+    justify-content :space-between;
+    width :500px;
+    height :27px;
+}
+
+#btn_login {
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    background-color: dodgerblue;
+    border-radius: 4px;
+    font-family: auto;
+    margin-left: 133px;
+    Width: 185px;
+    height: 50PX;
+    cursor: pointer;
+    
+}
+
+.head_title {
+    background-color : darkcyan;
+    width :100%;
+    display: flex;
+    justify-content:center;
+    justify-items :center;
+    height: 100px;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+.sub_headtxt {
+    display: flex;
+    align-items: center;
+    font-size: 35px;
+    font-weight: bold;
+    font-family: '2  Koodak';
+    color: whitesmoke;
+}
+
+.head_border {
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    border: solid;
+    border-color: whitesmoke;
+    border-radius: 4px;
+    width: 100%;
+}
+.bottom_border {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    border: none;
+    border-color: none;
+    border-radius: 4px;
+    width: 100%;
+    background-color: darkcyan;
+   
+}
+
+.menu{
+    direction : rtl !important;
+}
+.panel-btn {
+    width: 200px;
+    height: 80px;
+    cursor: pointer;
+    font-size: 20px;
+    font-family: '2  Koodak';
+    color: darkcyan;
+    border-top: none;
+    border-bottom: none;
+    border-width: thick;
+    border-color: darkcyan;
+}
+
+
+.panel-btn:hover{
+    background-color : darkcyan;
+    border-bottom: solid;
+    border-color: whitesmoke;
+    color:whitesmoke;
+}
+
+/*
+.pic_menu{
+    display:flex;
+    justify-content:space-between;
+}
+*/
+
+p {
+    text-align: right;
+    direction: rtl;
+    font-family: Koodak;
+    color: whitesmoke;
+    font-size: 14px;
+    width: 100%;
+    padding-right: 20px;
+}
+
+
+#Panel_Book{
+    align-content:space-between;
+}
+
+
+
+.Panel_Book {
+    align-content: space-between;
+}
+
+h3 {
+    align-items: center;
+}
+
+
+#Panel_Error {
+   
+    margin: auto;
+    background-color: white;
+    border: 5px groove lightsteelblue;
+    height: 150px;
+    margin-top: 56px;
+    Width: 400px;
+    border-radius: 4px;
+    text-align:center;
+    align-content:center;
+    align-items:center;
+   
+
+}
+.error{
+    color:red;
+    font-weight:600;
+    font-family: Koodak;
+    font-size:x-large;
+
+}
+
+#ok {
+    border: solid;
+    border-color: red;
+    border-radius:15px;
+    margin-top : 20px;
+    background-color: yellow;
+}
+
+#section1 {
+    display: flex;
+    direction: rtl;
+    align-items: baseline;
+    justify-content: space-between;
+    text-align: center;
+    padding: 9px;
+    width: 700px;
+    height: 400px;
+}
+
+.Menu {
+    display: flex;
+    justify-content: space-between;
+
+}
+
+
+img {
+    width: 800px;
+    height: 400px;
+    padding: 2px;
+    margin-top: 0px;
+    margin-right: 0px;
+    margin-left: 0px;
+}

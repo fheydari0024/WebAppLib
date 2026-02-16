@@ -1,0 +1,62 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Lib.master.cs" Inherits="WebAppLib.page.Lib" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <link href="../Content/StyleSheet1.css" rel="stylesheet" />
+</head>
+
+
+<body>
+    <form id="form1" runat="server">
+
+
+        <asp:Label ID="notif_user" runat="server" Text="ورود کاربر"></asp:Label>
+
+      <div class="c1">
+          <div class ="head_title">
+                <div class="head_border">
+                    
+                     <span class ="sub_headtxt">کتابخانه نیرا</span>
+                    <asp:Label ID="Label1" runat="server" Text="ورود کاربر"></asp:Label>
+                 </div>
+           </div>
+      </div>
+        
+        <div class = "Menu">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+             <div class="menu">
+               <asp:Button  class="panel-btn" ID="btn_book" runat="server" Text="لیست کتاب ها" PostBackUrl ="~/page/book.aspx" />
+                   <br />
+               <asp:Button class="panel-btn"  ID="btn_Member" runat="server" Text="اعضای کتابخانه" PostBackUrl ="~/page/member.aspx" />
+                     <br />
+               <asp:Button class="panel-btn" ID="btn_Loan" runat="server" Text="امانت" PostBackUrl ="~/page/Loan.aspx" />
+                     <br />
+               <asp:Button class="panel-btn" ID="btn_Logout" runat="server" Text="خروج" PostBackUrl ="~/page/first.aspx" />
+             </div>
+        </div> 
+          
+          <div class="bottom_border">
+        <p>
+            لطفا جهت تمدید کتاب حضوری مراجعه بفرمایید
+            <br />
+            شماره تماس برای دریافت راهنمایی بیشتر 
+            <br />
+           26325365_021
+            <br />
+            روابط عمومی کتابخانه علامه  نیرا :)
+        </p>
+          </div>
+
+    </form>
+</body>
+</html>
+

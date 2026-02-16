@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="907f0d2a895148fda31ed1aa960962e8" Name="Diagram1">
+        <EntityTypeShape EntityType="LibraryModel.tb_Member" Width="1.5" PointX="3" PointY="5" />
+        <EntityTypeShape EntityType="LibraryModel.tbBook" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="LibraryModel.tbBookGroup" Width="1.5" PointX="0.75" PointY="1.375" />
+        <EntityTypeShape EntityType="LibraryModel.tbLoan" Width="1.5" PointX="5.25" PointY="1" />
+        <EntityTypeShape EntityType="LibraryModel.tbLogin" Width="1.5" PointX="5.75" PointY="4.75" />
+        <AssociationConnector Association="LibraryModel.FK_tbLoan_tb_Member" />
+        <AssociationConnector Association="LibraryModel.FK_tbBook_tbBookGroup" />
+        <AssociationConnector Association="LibraryModel.FK_tbLoan_tbBook" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
